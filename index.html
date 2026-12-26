@@ -2098,7 +2098,7 @@ let SND=store.get('snd',true);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app=document.getElementById('app');
 const HEAD=`<header class="band" style="padding-block:14px 0"><a class="wm hm" href="#home"><span class="hmA">هِمّة</span><small>من الأساس حتى القمة</small></a><span class="hr"><button class="snd" id="snd" aria-label="الصوت">${SND?'🔊':'🔇'}</button><span class="note">أ. زهراء الشقيفي</span></span></header>`;
-const FOOT=`<div class="tiles" aria-hidden="true"></div><footer class="band">خطوة بخطوة.. نحو التميّز – منصة همّة<br><a class="btn rbtn" href="https://forms.cloud.microsoft/r/QTRfAKsQRt" target="_blank" rel="noopener" style="margin:10px 0;font-size:16px">⭐ قيّمي المنصة</a><br><span style="display:block;font-family:'Readex Pro',sans-serif;font-weight:500;font-size:15px;line-height:1.8;color:#7a540f;margin:8px 0 6px">اللهم اجعل هذا العمل خالصًا لوجهك الكريم، وعلمًا يُنتفع به، واغفر لوالديّ وللمسلمين أجمعين 🤍</span><span style="font-size:13px">© ١٤٤٨هـ منصة همّة – إعداد أ. زهراء الشقيفي. جميع الحقوق محفوظة.</span></footer>`;
+const FOOT=`<div class="tiles" aria-hidden="true"></div><footer class="band">خطوة بخطوة.. نحو التميّز – منصة همّة<br><a class="btn rbtn" href="https://forms.cloud.microsoft/r/QTRfAKsQRt" target="_blank" rel="noopener" style="margin:10px 0;font-size:16px">⭐ قيّمي المنصة</a><br><span style="display:block;font-family:'Readex Pro',sans-serif;font-weight:500;font-size:15px;line-height:1.8;color:#7a540f;margin:8px 0 6px">اللهم اجعل هذا العمل خالصًا لوجهك الكريم، وعلمًا يُنتفع به، واغفر لوالديّ وللمسلمين أجمعين 🤍</span><span style="font-size:13px">© ١٤٤٨هـ منصة همّة – إعداد أ. زهراء الشقيفي. جميع الحقوق محفوظة.<br>نحسب عدد الزيارات فقط، دون أسماء.</span></footer>`;
 const LV={rem:['🌱 علاجي','var(--pinkL)','نعود خطوة خطوة'],fix:['✏️ تثبيت','var(--mus)','نعيد ما أخطأتِ فيه'],enr:['🚀 إثرائي','var(--org)','تحديات للبطلات']};
 /* نموذج نتائج طالباتي: رابط النموذج + أرقام الحقول entry.XXXX */
 const FORM={url:'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=s9hDZGs37kiKqsY0_4zp6sMQpVyunT9HvGSFYX23QYJUOVNXM0RJOTZGQUpLWFBWWUszR00wNFdNMi4u',f:{name:'rbc3d3677227d4b6ca945e619fb914b96',grade:'r4b5e782236ac4766bfee1e6f7f7f778a',skill:'r4178f87a565640a8bb31179521c22b23',pre:'r9bd740f2c1774d4cb3369d816bc9f808',score:'rf645608002844d48b972bc086873822f',lv:'r0ff6c3d8bd8347dd970c4cf1a0e1b960',lvs:'r29e502053e4a4883986b542607f59b3d',self:'r44f6c97aff9649ecbf053b7a129c62e3'}};
@@ -2444,6 +2444,17 @@ function route(){ let h=location.hash.slice(1)||'home'; try{ h=decodeURIComponen
   if(GRADES[g]&&s&&SK[s]) skill(g,s); else if(GRADES[g]) clips(g); else home(); window.scrollTo(0,0); }
 document.addEventListener('click',e=>{ const ln=e.target.closest('a[href^="#"]'); if(ln&&MINE){ const t=ln.getAttribute('href').slice(1); if(t&&!t.startsWith('z-')){ e.preventDefault(); location.hash='z-'+t; } } const s=e.target.closest('#snd'); if(s){ SND=!SND; store.set('snd',SND); s.textContent=SND?'🔊':'🔇'; if(SND) sfx('pop'); return; } if(e.target.closest('.tile,.btn')) sfx('tap'); });
 addEventListener('hashchange',route); route();
+/* عدّاد الزيارات: اسم الصفحة فقط، دون أسماء الطالبات أو نتائجهن */
+const GCQ=[]; const gcSend=v=>{ if(location.hostname!=='himmah-math.github.io') { (window.__gc=window.__gc||[]).push(v); return; } const g=window.goatcounter; g&&g.count?g.count(v):GCQ.push(v); };
+const gcPage=()=>{ let h=location.hash.slice(1).replace(/^z-/,'')||'home'; try{ h=decodeURIComponent(h); }catch(e){} h=h.replace(/[-~]/g,'/'); if(h==='zahraa'||h==='train'||h==='clips') h='home';
+  const [a,b,c]=h.split('/'), G=GRADES[b]&&GRADES[b].name, N={home:'الرئيسية',tests:'الاختبارات',fun:'التحديات',teach:'للمعلمة',mult:'تحدي جدول الضرب',journey:'رحلتي إلى القمة'}; let t='';
+  if(N[a]) t=N[a]+(G?' – '+G:''); else if(a==='cert'&&G) t='شهادة – '+G; else if(a==='clips'&&G) t='مقاطع '+G;
+  else if({clip:1,go:1,print:1,board:1}[a]&&G&&SK[c]) t={clip:'مقطع',go:'تدريب',print:'ورقة عمل',board:'السبورة'}[a]+': '+SK[c].t+' – '+G;
+  else if(SETS[a]) t=({nafs:'تحدي نافس',cent:'الاختبارات المركزية'}[a]||String(SETS[a].lab||a).replace(/[:\s]+$/,''))+(b?' – محطة '+b:''); else if(GRADES[a]) t=SK[b]?'مهارة: '+SK[b].t+' – '+GRADES[a].name:'مقاطع '+GRADES[a].name;
+  if(t) gcSend({path:'/'+(a==='home'?'':h),title:t}); };
+addEventListener('hashchange',gcPage); gcPage();
+const gcSeen=new Set(); document.addEventListener('play',e=>{ const m=(e.target.getAttribute&&e.target.getAttribute('src')||'').match(/^v\/(\w+)\.mp4$/); if(m&&SK[m[1]]&&!gcSeen.has(m[1])){ gcSeen.add(m[1]); gcSend({path:'play-'+m[1],title:'🎬 تشغيل مقطع: '+SK[m[1]].t,event:true}); } },true);
+if(location.hostname==='himmah-math.github.io'){ window.goatcounter={no_onload:true}; const s=document.createElement('script'); s.async=true; s.src='https://gc.zgo.at/count.js'; s.dataset.goatcounter='https://himmah-math.goatcounter.com/count'; s.onload=()=>{ GCQ.splice(0).forEach(v=>window.goatcounter.count(v)); }; document.head.append(s); }
 }
 
 </script>

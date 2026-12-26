@@ -3,7 +3,8 @@
 <meta name="description" content="منصة همّة: مقاطع وتدريبات رياضيات تفاعلية للصفوف الرابع والخامس والسادس، إعداد أ. زهراء الشقيفي">
 <meta property="og:title" content="منصة همّة"><meta property="og:description" content="من الأساس حتى القمة: رياضيات الرابع والخامس والسادس"><meta property="og:type" content="website"><meta property="og:image" content="https://himmah-math.github.io/thumb.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<style>body{margin:0}img{max-width:100%}</style>
+<style>body{margin:0}img{max-width:100%}.vcnt{display:block;width:fit-content;margin:16px auto 0;padding:8px 20px;background:#fffdf7;border:2.5px solid #0b2340;border-radius:16px;font-size:17px;color:#0b2340}.vcnt[hidden]{display:none}.vcnt b{font-size:21px}
+</style>
 <title>منصة همّة</title>
 
 <meta name="claude:search" content="منصة تعليمية للرياضيات للمرحلة الابتدائية: تختار الطالبة صفها ثم المهارة، تجيب سؤالين قبل المشاهدة، تشاهد المقطع، تتدرب بأسئلة بتصحيح فوري، وتقيّم نفسها وتحصل على شارة. تصميم كريمي بأسلوب كرتون العشرينات وخط الرقعة وشخصية قلم متحركة. تشبه منصات التدريب التفاعلية وبنوك الأسئلة.">
@@ -2098,6 +2099,9 @@ let SND=store.get('snd',true);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app=document.getElementById('app');
 const HEAD=`<header class="band" style="padding-block:14px 0"><a class="wm hm" href="#home"><span class="hmA">هِمّة</span><small>من الأساس حتى القمة</small></a><span class="hr"><button class="snd" id="snd" aria-label="الصوت">${SND?'🔊':'🔇'}</button><span class="note">أ. زهراء الشقيفي</span></span></header>`;
+/* عدد الزيارات من العدّاد: يظهر فقط إذا وصل الرقم */
+let VISITS='';
+if(location.hostname==='himmah-math.github.io') fetch('https://himmah-math.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(d=>{ const n=d&&+String(d.count).replace(/\D/g,''); if(!n) return; VISITS='👥 عدد زيارات المنصة: <b>'+AR(n)+'</b>'; const e=document.getElementById('vc'); if(e){ e.innerHTML=VISITS; e.hidden=false; } }).catch(()=>{});
 const FOOT=`<div class="tiles" aria-hidden="true"></div><footer class="band">خطوة بخطوة.. نحو التميّز – منصة همّة<br><a class="btn rbtn" href="https://forms.cloud.microsoft/r/QTRfAKsQRt" target="_blank" rel="noopener" style="margin:10px 0;font-size:16px">⭐ قيّمي المنصة</a><br><span style="display:block;font-family:'Readex Pro',sans-serif;font-weight:500;font-size:15px;line-height:1.8;color:#7a540f;margin:8px 0 6px">اللهم اجعل هذا العمل خالصًا لوجهك الكريم، وعلمًا يُنتفع به، واغفر لوالديّ وللمسلمين أجمعين 🤍</span><span style="font-size:13px">© ١٤٤٨هـ منصة همّة – إعداد أ. زهراء الشقيفي. جميع الحقوق محفوظة.</span></footer>`;
 const LV={rem:['🌱 علاجي','var(--pinkL)','نعود خطوة خطوة'],fix:['✏️ تثبيت','var(--mus)','نعيد ما أخطأتِ فيه'],enr:['🚀 إثرائي','var(--org)','تحديات للبطلات']};
 /* نموذج نتائج طالباتي: رابط النموذج + أرقام الحقول entry.XXXX */
@@ -2164,7 +2168,7 @@ function home(tab){ tab=tab||'home';
   const name=store.get('name','');
   const GT=(pre,cnt)=>Object.entries(GRADES).map(([k,g])=>{const n=g.ch.reduce((a,c)=>a+c[1].length,0);return `<a class="tile" href="#${pre}${k}" style="--c:${g.c}"><div class="n">${g.n}</div><div class="t">${g.name}</div><div class="s">${cnt(n)}</div></a>`;}).join('');
   const P={home:`<section class="band"><h2>ابدئي من هنا: اختاري صفك</h2><div class="grid gr3">${GT('clips/',n=>CNT(n,'مقاطع','مقطعًا','مقطع'))}</div></section>
-    <section class="band"><div class="stats">${(()=>{const sk=new Set();Object.values(GRADES).forEach(g=>g.ch.forEach(c=>c[1].forEach(s=>{if(SK[s]&&SK[s].qs)sk.add(s)})));let q=0;sk.forEach(s=>{const S=SK[s];q+=(S.pre||[]).length+S.qs.length+(S.rem||[]).length+(S.enr||[]).length});[NAFS,CENT,REV].forEach(L=>L.forEach(x=>q+=x.qs.length));const v=Object.keys(VID).length;const st=[[sk.size,'🧩 مهارة'],[v,'🎬 مقطعًا'],[Math.floor(q/100)*100,'✏️ سؤال وأكثر']];return st.map(([n,l,p])=>`<div class="st"><b>${AR(n)}${p||''}</b><span>${l}</span></div>`).join('')})()}</div><p class="disc">📚 المنصة للتدريب والمراجعة، ولا تغني عن الكتاب المدرسي.<br>💾 يُحفظ تقدّمك على هذا الجهاز فقط، فاستعملي الجهاز نفسه في كل مرة.</p></section>
+    <section class="band"><div class="stats">${(()=>{const sk=new Set();Object.values(GRADES).forEach(g=>g.ch.forEach(c=>c[1].forEach(s=>{if(SK[s]&&SK[s].qs)sk.add(s)})));let q=0;sk.forEach(s=>{const S=SK[s];q+=(S.pre||[]).length+S.qs.length+(S.rem||[]).length+(S.enr||[]).length});[NAFS,CENT,REV].forEach(L=>L.forEach(x=>q+=x.qs.length));const v=Object.keys(VID).length;const st=[[sk.size,'🧩 مهارة'],[v,'🎬 مقطعًا'],[Math.floor(q/100)*100,'✏️ سؤال وأكثر']];return st.map(([n,l,p])=>`<div class="st"><b>${AR(n)}${p||''}</b><span>${l}</span></div>`).join('')})()}</div><p class="disc">📚 المنصة للتدريب والمراجعة، ولا تغني عن الكتاب المدرسي.<br>💾 يُحفظ تقدّمك على هذا الجهاز فقط، فاستعملي الجهاز نفسه في كل مرة.</p><p id="vc" class="vcnt"${VISITS?'':' hidden'}>${VISITS}</p></section>
   <section class="band">${RATE}</section>`,
   tests:`<section class="band"><h2>استعدّي للاختبارات</h2><div class="grid">
    <a class="tile" href="#rev/r4" style="--c:var(--blue)"><div class="t">مراجعة نهائية – الرابع</div><div class="s">جميع مهارات الفصل – ${CNT(REV[0].qs.length,'أسئلة','سؤالًا','سؤال')}</div></a>

@@ -2338,7 +2338,6 @@ function render(){
     <div class="rate">${['فهمت تمامًا','فهمت أغلبها','أحتاج إلى إعادة المقطع'].map((r,j)=>`<button class="opt" data-r="${j}" style="font-size:19px">${r}</button>`).join('')}</div>
     ${CODEBOX()}${MINE&&FORM.url?`<div id="send" class="explain" style="text-align:center"><b>أرسلي نتيجتك لأ. زهراء ✉️</b><ol class="howto">
         <li>اختاري تقييمك في الأعلى، واكتبي اسمك، ثم اضغطي «إرسال».</li>
-        <li>ستظهر رسالة باللغة الإنجليزية، لا تقلقي! اضغطي الزر الأسود:<span class="mock"><span class="mk1">Open link</span><span class="mk2">Cancel</span></span></li>
         <li>سيفتح نموذج فيه نتيجتك جاهزة، اضغطي فيه «إرسال».. وانتهينا! 🎉</li></ol>
       <form id="sf" class="row" style="justify-content:center"><input type="text" id="sn" placeholder="اكتبي اسمك الثلاثي" value="${esc(store.get('name',''))}" autocomplete="off"><a class="btn" id="sendA" href="#" target="_blank" rel="noopener">إرسال</a></form><p id="sm" class="note"></p></div>`:''}
     <div class="row" style="justify-content:center"><button class="btn alt" id="again">أعيدي التدريب</button><a class="btn" href="#${st.k}">مهارة أخرى</a></div></div>${RATE}`; }
@@ -2406,7 +2405,7 @@ function nafsRender(){
     if(!nst.retry){ const r=store.get('n_'+NKEY(T.id),{best:0}); r.best=Math.max(r.best||0,nst.score); store.set('n_'+NKEY(T.id),r); }
     sfx(full?'win':'pop');
     const send=MINE&&FORM.url&&!nst.retry?`<div class="explain" style="text-align:center"><b>أرسلي نتيجتك لأ. زهراء ✉️</b>
-      <ol class="howto"><li>اكتبي اسمك، ثم اضغطي «إرسال».</li><li>ستظهر رسالة باللغة الإنجليزية، اضغطي الزر الأسود:<span class="mock"><span class="mk1">Open link</span><span class="mk2">Cancel</span></span></li><li>سيفتح نموذج فيه نتيجتك، اضغطي فيه «إرسال» 🎉</li></ol>
+      <ol class="howto"><li>اكتبي اسمك، ثم اضغطي «إرسال».</li><li>سيفتح نموذج فيه نتيجتك، اضغطي فيه «إرسال» 🎉</li></ol>
       <div class="row" style="justify-content:center"><input type="text" id="nn" placeholder="اكتبي اسمك الثلاثي" value="${esc(store.get('name',''))}" autocomplete="off"><a class="btn" id="nA" href="#" target="_blank" rel="noopener">إرسال</a></div><p id="nm" class="note"></p></div>`:'';
     app.innerHTML=HEAD+`<section class="band"><a href="#${NK}" class="btn alt">→ المحطات</a><h1 style="margin-top:14px">${T.t}</h1>
     <div class="box badge"><div class="rbuddy">${MZ('happy')}</div><h2>${full?'علامة كاملة! 🏆':nst.retry?'أحسنتِ المراجعة!':'أحسنتِ!'}</h2>

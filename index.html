@@ -16,6 +16,11 @@
 .chd a span{flex:none;font-size:15px;color:var(--mute)}
 .pks1{padding:7px 0;border-bottom:1px solid #ccc;line-height:1.9;font-size:15px;break-inside:avoid}.pks1 small{color:#555}
 .pq{break-inside:avoid}
+.pkban{display:block;border:3px solid var(--line);border-radius:24px;overflow:hidden;background:#fffdf7;color:#16161c;text-decoration:none;box-shadow:5px 5px 0 var(--sh)}
+.pkban img{display:block;width:100%;height:auto;aspect-ratio:900/470;max-height:380px;object-fit:cover;object-position:50% 45%}
+.pkban span{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:14px 18px;line-height:1.6}
+.pkban b{font-size:22px}.pkban small{font-size:16px;flex:1 1 auto}.pkban i{font-style:normal;font-weight:700;background:#0b62a8;color:#fff;border-radius:999px;padding:7px 20px}
+.pkban:focus-visible{outline:4px solid #0b62ac;outline-offset:3px}
 .bkref{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:10px 16px;border-radius:16px;background:light-dark(#fff8dc,#3a3320);font-weight:700;line-height:1.6}
 .bkref small{font-weight:500;font-size:15px}
 .opt.sel{outline:4px solid var(--yel);outline-offset:-1px;background:light-dark(#fff8dc,#3a3320)}
@@ -2607,6 +2612,7 @@ function home(tab){ tab=tab||'home';
   const name=store.get('name','');
   const GT=(pre,cnt)=>Object.entries(GRADES).map(([k,g])=>{const n=g.ch.reduce((a,c)=>a+c[1].length,0);return `<a class="tile" href="#${pre}${k}" style="--c:${g.c}"><div class="n">${g.n}</div><div class="t">${g.name}</div><div class="s">${cnt(n)}</div></a>`;}).join('');
   const P={home:`<section class="band"><h2>ابدئي من هنا: اختاري صفك</h2><div class="grid gr3">${GT('clips/',n=>CNT(n,'مقاطع','مقطعًا','مقطع'))}</div></section>
+    <section class="band"><a class="pkban" href="#peak"><img src="peak.jpg" alt="جبل طويق ثلاثي الأبعاد" width="1080" height="564" loading="lazy"><span><b>⛰️ رحلة جبل طويق</b><small>اصعدي محطة بعد محطة حتى القمة</small><i>ابدئي الرحلة ←</i></span></a></section>
     <section class="band"><div class="stats">${(()=>{const sk=new Set();Object.values(GRADES).forEach(g=>g.ch.forEach(c=>c[1].forEach(s=>{if(SK[s]&&SK[s].qs)sk.add(s)})));let q=0;sk.forEach(s=>{const S=SK[s];q+=(S.pre||[]).length+S.qs.length+(S.rem||[]).length+(S.enr||[]).length});[NAFS,CENT,REV].forEach(L=>L.forEach(x=>q+=x.qs.length));const v=Object.keys(VID).length;const st=[[sk.size,'🧩 مهارة'],[v,'🎬 مقطعًا'],[Math.floor(q/100)*100,'✏️ سؤال وأكثر']];return st.map(([n,l,p])=>`<div class="st"><b>${AR(n)}${p||''}</b><span>${l}</span></div>`).join('')})()}</div><p class="disc">📚 المنصة للتدريب والمراجعة، ولا تغني عن الكتاب المدرسي.<br>💾 يُحفظ تقدّمك على هذا الجهاز فقط، فاستعملي الجهاز نفسه في كل مرة.</p><p id="vc" class="vcnt"${VISITS?'':' hidden'}>${VISITS}</p></section>
   <section class="band">${RATE}</section>`,
   tests:`<section class="band"><h2>استعدّي للاختبارات</h2><div class="grid">

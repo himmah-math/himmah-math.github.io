@@ -7,6 +7,8 @@
 <style>body{margin:0}img{max-width:100%}.vcnt{display:block;width:fit-content;margin:16px auto 0;padding:8px 20px;background:#fffdf7;border:2.5px solid #0b2340;border-radius:16px;font-size:17px;color:#0b2340}.vcnt[hidden]{display:none}.vcnt b{font-size:21px}
 
 .stx{margin-top:14px;border:3px solid var(--blue);border-radius:20px;background:var(--card);padding:0 16px}
+.stx .tts{margin:-8px 0}
+@media print{.tts{display:none!important}}
 .stx summary{cursor:pointer;font-weight:800;font-size:20px;padding:12px 0;color:var(--navy)}
 .stx ol{list-style:none;margin:0;padding:0 0 12px}
 .stx li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1.5px dashed light-dark(#d9cdb8,#4a443b);font-size:18px;line-height:1.7}
@@ -2756,7 +2758,7 @@ const sayTxt=el=>{ const c=el.cloneNode(true); c.querySelectorAll('.tts,svg').fo
   c.querySelectorAll('.pw').forEach(p=>{ const e=p.querySelector('sup').textContent; p.querySelector('sup').remove(); p.replaceWith(` ${p.textContent} أُس ${e} `); });
   c.querySelectorAll('.let').forEach(l=>l.replaceWith(l.textContent+': '));
   c.querySelectorAll('br,li,button,.opt,td,th').forEach(x=>x.append('، '));
-  return c.textContent.replace(/×/g,' ضرب ').replace(/÷/g,' تقسيم ').replace(/[−-](?=\s*[٠-٩\d])/g,' ناقص ').replace(/\+/g,' زائد ').replace(/=/g,' يساوي ').replace(/٫/g,' فاصلة ').replace(/▢/g,' الفراغ ').replace(/←/g,' ثم ').replace(/[«»✔️💡❌✅🎉💪🌟⭐]/g,' ').replace(/\s+/g,' ').trim(); };
+  return c.textContent.replace(/×/g,' ضرب ').replace(/÷/g,' تقسيم ').replace(/[−-](?=\s*[٠-٩\d])/g,' ناقص ').replace(/ − /g,' ناقص ').replace(/\+/g,' زائد ').replace(/=/g,' يساوي ').replace(/٫/g,' فاصلة ').replace(/٪/g,' بالمئة ').replace(/ـ{2,}|\.{3,}/g,' الفراغ ').replace(/([٠-٩]|الفراغ)(\s*)(كجم|جم|كلم|كم|سم|ملم|مل|م|ل)(?=$|[\s،.؟!)²٢])/g,(_,n,z,u)=>n+' '+({'كجم':'كيلوجرام','جم':'جرام','كلم':'كيلومتر','كم':'كيلومتر','سم':'سنتيمتر','ملم':'ملليمتر','مل':'ملليلتر','م':'متر','ل':'لتر'})[u]).replace(/(^|\s)(سم|ملم|كجم)(?=$|[\s،.؟!)])/g,(_,x,u)=>x+({'سم':'سنتيمتر','ملم':'ملليمتر','كجم':'كيلوجرام'})[u]).replace(/▢/g,' الفراغ ').replace(/←/g,' ثم ').replace(/[«»✔️💡❌✅🎉💪🌟⭐]/g,' ').replace(/\s+/g,' ').trim(); };
 let VOICE=null; const pickV=()=>{ if(!SAYOK) return; const v=speechSynthesis.getVoices(); VOICE=v.find(x=>/^ar[-_]SA/i.test(x.lang))||v.find(x=>/^ar/i.test(x.lang))||null; };
 if(SAYOK){ pickV(); speechSynthesis.onvoiceschanged=pickV; }
 const say=(t,btn)=>{ if(!SAYOK){ alert0(); return; } speechSynthesis.cancel(); if(!t) return; const u=new SpeechSynthesisUtterance(t); u.lang=VOICE?VOICE.lang:'ar-SA'; if(VOICE) u.voice=VOICE; u.rate=.85;
@@ -2765,7 +2767,8 @@ const alert0=()=>{};
 const SAYB=(w)=>SAYOK?`<button class="tts" type="button" data-say="${w}" aria-label="اسمعي">🔊</button>`:'';
 document.addEventListener('click',e=>{ const b=e.target.closest('.tts'); if(!b) return; e.preventDefault(); e.stopPropagation(); if(b.classList.contains('on')){ speechSynthesis.cancel(); b.classList.remove('on'); return; }
   const w=b.dataset.say, box=b.closest('.box')||document; let t='';
-  if(w==='q'){ const q=box.querySelector('.q'), o=box.querySelector('.opts'); t=(q?sayTxt(q):'')+(o?'، الخيارات: '+sayTxt(o):''); }
+  if(w==='q'){ const q=box.querySelector('.q'), o=box.querySelector('.opts'); t=(q?sayTxt(q):'')+(o?'، الخيارات: '+sayTxt(o):''); const z=!o&&box.querySelector('#wz'), L=z&&[...z.querySelectorAll('.wzo .wzc')], M=z&&z.querySelectorAll('.wzm>div'); if(L&&L.length) t+='، البطاقات: '+L.map(sayTxt).join('، '); else if(M&&M.length===2) t+='، اليمين: '+[...M[0].children].map(sayTxt).join('، ')+'. اليسار: '+[...M[1].children].map(sayTxt).join('، '); }
+  else if(w==='stp'){ const d=b.closest('.stx'); d.open=true; t=[...d.querySelectorAll('li')].map((l,i)=>['الخطوة الأولى','الخطوة الثانية','الخطوة الثالثة','الخطوة الرابعة','الخطوة الخامسة','الخطوة السادسة','الخطوة السابعة','الخطوة الثامنة'][i]+': '+sayTxt(l.querySelector('span'))).join('. '); }
   else if(w==='fb'){ const f=b.closest('.fb'); t=f?sayTxt(f):''; }
   else { const el=b.closest('.errs')||b.parentElement; t=sayTxt(el).replace(/^⚠️?/,''); }
   say(t,b); },true);
@@ -2889,7 +2892,7 @@ function centPrint(id){ const T=SALL('cent').find(x=>x.id===id); if(!T){ nafsHom
   <div class="sheet pkey"><div class="shd"><div><b>الحل بالخطوات: ${t}</b><br>الصف السادس – الفصل الدراسي الأول</div><div class="shl">همّة</div></div>${T.qs.map((q,i)=>{ const [c,...S]=STEP[T.id][i]; return `<div class="pks1"><b>${AR(i+1)}) ${q[5]?'':`(${LT[q[2]]}) `}${q[1][q[2]]}</b> <small>الدرس ${LESN(c)}</small><br>${S.join(' <b>←</b> ')}</div>`; }).join('')}</div>`;
   document.getElementById('pr').onclick=()=>{ try{ window.print(); }catch(e){} }; }
 const stepBox=(s,open)=>{ if(!s) return ''; const L=Array.isArray(s[0])?s[0]:s.slice(1), c=Array.isArray(s[0])?null:s[0], [t,p]=c?BK[c]:[], ls=c?LESN(c):'';
-  return `<details class="stx"${open?' open':''}><summary>🪜 الحل خطوة بخطوة</summary><ol>${L.map((x,i)=>`<li><b>${AR(i+1)}</b><span>${x}</span></li>`).join('')}</ol></details>${c?`<p class="bkref">📖 <span>الدرس ${ls}: ${t}<br><small>كتاب الرياضيات، الجزء الأول، الدرس يبدأ من صفحة ${AR(p)}</small></span></p>`:''}`; };
+  return `<details class="stx"${open?' open':''}><summary>🪜 الحل خطوة بخطوة ${SAYB('stp')}</summary><ol>${L.map((x,i)=>`<li><b>${AR(i+1)}</b><span>${x}</span></li>`).join('')}</ol></details>${c?`<p class="bkref">📖 <span>الدرس ${ls}: ${t}<br><small>كتاب الرياضيات، الجزء الأول، الدرس يبدأ من صفحة ${AR(p)}</small></span></p>`:''}`; };
 const PADB='<button type="button" class="btn alt padb" aria-expanded="false">✏️ ورقة المسوّدة</button>', PADW='<div class="padw" hidden><canvas aria-label="ورقة المسوّدة"></canvas><button type="button" class="btn alt padc">🧽 مسح الورقة</button></div>', PAD=`<div class="row" style="margin-top:12px">${PADB}</div>${PADW}`;
 document.addEventListener('click',e=>{ const b=e.target.closest('.padb'); if(b&&!b.onclick){ const box=b.closest('.box'); if(box){ padInit(box); b.onclick(); } } });
 function padInit(box){ const btn=box.querySelector('.padb'), w=box.querySelector('.padw'), cv=w.querySelector('canvas'); let g=null, on=false, last=null;
@@ -2941,9 +2944,9 @@ function examRun(id){ const T=SETS.cent.L().find(x=>x.id===id); if(!T){ nafsHome
   ext={T,E}; const sv=()=>store.set('ex_'+id,E); sv(); if(E.end<=Date.now()){ examEnd(); return; } examR();
   exT=setInterval(()=>{ const l=E.end-Date.now(), c=document.getElementById('exc'); if(l<=0){ examEnd(); return; } if(c){ c.textContent=exClk(l); c.closest('.exh').classList.toggle('low',l<300000); } },500); }
 const exClk=l=>{ const s=Math.max(0,Math.ceil(l/1000)); return AR(Math.floor(s/60))+':'+(s%60<10?'٠':'')+AR(s%60); };
-function examR(){ const {T,E}=ext, n=T.qs.length, i=E.i, [q,o,,,,ty]=T.qs[i], sv=()=>store.set('ex_'+T.id,E), dn=x=>T.qs[x][5]?tyFull(T.qs[x][5],E.a[x]):E.a[x]!=null, left=()=>E.a.filter((_,x)=>!dn(x)).length;
+function examR(){ if(SAYOK) speechSynthesis.cancel(); const {T,E}=ext, n=T.qs.length, i=E.i, [q,o,,,,ty]=T.qs[i], sv=()=>store.set('ex_'+T.id,E), dn=x=>T.qs[x][5]?tyFull(T.qs[x][5],E.a[x]):E.a[x]!=null, left=()=>E.a.filter((_,x)=>!dn(x)).length;
   app.innerHTML=HEAD+`<section class="band"><div class="exh ${E.end-Date.now()<300000?'low':''}"><span>${T.t}</span><span>⏱️ <b id="exc">${exClk(E.end-Date.now())}</b></span></div>
-  <div class="box" style="margin-top:14px"><p class="note">سؤال ${AR(i+1)} من ${AR(n)}</p><div class="q">${q}</div>${ty?'<div id="wz"></div>':`<div class="opts nopts">${o.map((x,j)=>`<button class="opt ${E.a[i]===x?'sel':''}" data-j="${j}" aria-pressed="${E.a[i]===x}"><span class="let">${LET[j]}</span><span>${x}</span></button>`).join('')}</div>`}${PAD}
+  <div class="box" style="margin-top:14px"><p class="note">سؤال ${AR(i+1)} من ${AR(n)}</p>${SAYB('q')}<div class="q">${q}</div>${ty?'<div id="wz"></div>':`<div class="opts nopts">${o.map((x,j)=>`<button class="opt ${E.a[i]===x?'sel':''}" data-j="${j}" aria-pressed="${E.a[i]===x}"><span class="let">${LET[j]}</span><span>${x}</span></button>`).join('')}</div>`}${PAD}
   <div class="row" style="margin-top:16px;justify-content:space-between"><button class="btn alt" id="xp" ${i?'':'disabled'}>→ السابق</button><button class="btn" id="xn">${i<n-1?'التالي ←':'تسليم الاختبار ✅'}</button></div></div>
   <div class="exn" aria-label="أسئلة الاختبار">${T.qs.map((_,x)=>`<button type="button" class="${dn(x)?'d':''}" data-x="${x}" aria-current="${x===i}" aria-label="سؤال ${AR(x+1)}">${AR(x+1)}</button>`).join('')}</div>
   <div class="row" style="justify-content:center;margin-top:18px"><button class="btn alt" id="xe">تسليم الاختبار</button></div><div id="xm"></div></section>`+FOOT;

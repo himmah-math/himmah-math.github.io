@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="منصة همّة: مقاطع وتدريبات رياضيات تفاعلية للصفوف الرابع والخامس والسادس، إعداد أ. زهراء الشقيفي">
 <meta property="og:title" content="منصة همّة"><meta property="og:description" content="من الأساس حتى القمة: رياضيات الرابع والخامس والسادس"><meta property="og:type" content="website"><meta property="og:image" content="https://himmah-math.github.io/thumb.png"><meta name="twitter:card" content="summary_large_image">
+<script>try{const h=location.hash.replace(/^#/,'');if((!h||h==='home')&&location.protocol!=='about:'&&!localStorage.getItem('mbz_story')){localStorage.setItem('mbz_story','1');if(localStorage.getItem('mbz_story')==='1')location.replace('story.html')}}catch(e){}</script>
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <style>body{margin:0}img{max-width:100%}.vcnt{display:block;width:fit-content;margin:16px auto 0;padding:8px 20px;background:#fffdf7;border:2.5px solid #0b2340;border-radius:16px;font-size:17px;color:#0b2340}.vcnt[hidden]{display:none}.vcnt b{font-size:21px}
 
@@ -32,6 +33,8 @@ input.wzi.wzi{display:block;width:100%;max-width:300px;box-sizing:border-box;mar
 .exr{margin-top:14px}.exr .q{font-size:20px}
 .pqm{display:grid;grid-template-columns:1fr 1fr;gap:4px 60px;margin-top:6px}.pqb{margin-top:6px}
 button.tile{font:inherit;text-align:right;cursor:pointer;width:100%}input[type=search]{font:inherit;font-size:18px;padding:12px 16px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink);-webkit-appearance:none}
+.mystory{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 20px 9px;border:3px solid var(--line);border-radius:999px;background:#c8321f;color:#fffaf0;font-weight:800;font-size:18px;text-decoration:none;box-shadow:4px 4px 0 var(--sh)}
+.mystory:focus-visible{outline:4px solid #0b62ac;outline-offset:3px}
 .pkban{display:block;border:3px solid var(--line);border-radius:24px;overflow:hidden;background:#fffdf7;color:#16161c;text-decoration:none;box-shadow:5px 5px 0 var(--sh)}
 .pkban img{display:block;width:100%;height:auto;aspect-ratio:900/470;max-height:380px;object-fit:cover;object-position:50% 45%}
 .pkban span{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:14px 18px;line-height:1.6}
@@ -2629,8 +2632,6 @@ function home(tab){ setTimeout(srchBind); tab=tab||'home';
   const name=store.get('name','');
   const GT=(pre,cnt)=>Object.entries(GRADES).map(([k,g])=>{const n=g.ch.reduce((a,c)=>a+c[1].length,0);return `<a class="tile" href="#${pre}${k}" style="--c:${g.c}"><div class="n">${g.n}</div><div class="t">${g.name}</div><div class="s">${cnt(n)}</div></a>`;}).join('');
   const P={home:`<section class="band srch"><label for="sq">🔎 ابحثي عن درس</label><input type="search" id="sq" placeholder="مثال: الكسور" autocomplete="off"><div id="sr" role="status"></div></section><section class="band"><h2>ابدئي من هنا: اختاري صفك</h2><div class="grid gr3">${GT('clips/',n=>CNT(n,'مقاطع','مقطعًا','مقطع'))}</div></section>
-    <section class="band"><a class="pkban" href="#peak"><img src="oasis.jpg" alt="واحة همّة ثلاثية الأبعاد" width="1080" height="564" loading="lazy"><span><b>🌴 واحة همّة</b><small>محطات ثلاثية الأبعاد تتحرك، حتى تصلي إلى الكأس</small><i>ابدئي الرحلة ←</i></span></a></section>
-    <section class="band"><a class="pkban" href="story.html"><img src="story.jpg" alt="قصة هِمّة بالحبر: مرآة فيها طالبة محتارة، وقلم هِمّة" width="1080" height="564" loading="lazy"><span><b>✒️ قصّة هِمّة</b><small>قصة بالحبر تتحرّك مع إصبعكِ، وفي آخرها قلمٌ تلفّينه وتلوّنينه</small><i>شاهدي القصة ←</i></span></a></section>
     <section class="band"><div class="stats">${(()=>{const sk=new Set();Object.values(GRADES).forEach(g=>g.ch.forEach(c=>c[1].forEach(s=>{if(SK[s]&&SK[s].qs)sk.add(s)})));let q=0;sk.forEach(s=>{const S=SK[s];q+=(S.pre||[]).length+S.qs.length+(S.rem||[]).length+(S.enr||[]).length});[NAFS,CENT,REV].forEach(L=>L.forEach(x=>q+=x.qs.length));const v=Object.keys(VID).length;const st=[[sk.size,'🧩 مهارة'],[v,'🎬 مقطعًا'],[Math.floor(q/100)*100,'✏️ سؤال وأكثر']];return st.map(([n,l,p])=>`<div class="st"><b>${AR(n)}${p||''}</b><span>${l}</span></div>`).join('')})()}</div><p class="disc">📚 المنصة للتدريب والمراجعة، ولا تغني عن الكتاب المدرسي.<br>💾 يُحفظ تقدّمك على هذا الجهاز فقط، فاستعملي الجهاز نفسه في كل مرة.</p><p id="vc" class="vcnt"${VISITS?'':' hidden'}>${VISITS}</p></section>
   <section class="band">${RATE}</section>`,
   tests:`<section class="band"><h2>استعدّي للاختبارات</h2><div class="grid">
@@ -2638,10 +2639,10 @@ function home(tab){ setTimeout(srchBind); tab=tab||'home';
    <a class="tile" href="#rev/r5" style="--c:var(--yel,#f2cf2a)"><div class="t">مراجعة نهائية – الخامس</div><div class="s">جميع مهارات الفصل – ${CNT(REV[1].qs.length,'أسئلة','سؤالًا','سؤال')}</div></a>
    <a class="tile" href="#nafs" style="--c:var(--pink)"><div class="t">تحدي نافس</div><div class="s">الصف السادس – ${CNT(NAFS.length,'محطات','محطة','محطة')}</div></a>
    <a class="tile" href="#cent" style="--c:var(--orng)"><div class="t">الاختبارات المركزية</div><div class="s">الصف السادس – ${CNT(CENT.length,'نماذج','نموذجًا','نموذج')}</div></a></div></section>`,
-  fun:`<section class="band"><h2>تحدّيات ممتعة</h2><div class="grid"><a class="tile" href="#mult" style="--c:var(--pink)"><div class="t">⏱️ تحدي جدول الضرب</div><div class="s">دقيقة واحدة.. نافسي رقمك القياسي</div></a><a class="tile" href="#journey" style="--c:var(--blue)"><div class="t">🏔️ رحلتي إلى القمة</div><div class="s">محطات وشارات.. وشهادة في القمة</div></a></div></section>`};
+  fun:`<section class="band"><a class="pkban" href="#peak"><img src="oasis.jpg" alt="واحة همّة ثلاثية الأبعاد" width="1080" height="564" loading="lazy"><span><b>🌴 واحة همّة</b><small>محطات ثلاثية الأبعاد تتحرك، حتى تصلي إلى الكأس</small><i>ابدئي الرحلة ←</i></span></a></section><section class="band"><h2>تحدّيات ممتعة</h2><div class="grid"><a class="tile" href="#mult" style="--c:var(--pink)"><div class="t">⏱️ تحدي جدول الضرب</div><div class="s">دقيقة واحدة.. نافسي رقمك القياسي</div></a><a class="tile" href="#journey" style="--c:var(--blue)"><div class="t">🏔️ رحلتي إلى القمة</div><div class="s">محطات وشارات.. وشهادة في القمة</div></a></div></section>`};
   const HERO=`<section class="band hero"><div><h1>تعلّمي.. تدرّبي.. تميّزي!</h1><p>مقاطع قصيرة لكل مهارة، وبعدها أسئلة تصحّح نفسها، وتحديات للبطلات.</p>
   <form id="nf" class="row"><input type="text" id="nm" placeholder="اكتبي اسمك" value="${esc(name)}" autocomplete="off"><button class="btn" type="submit">${name?'تحديث':'حفظ الاسم'}</button></form>
-  ${name?`<p class="note">أهلًا ${esc(name)} 👋</p>`:''}</div><div class="pic"><div class="say">أهلًا بكِ! لنتعلّم معًا خطوة بخطوة</div>${MZ('wave')}</div></section>`;
+  ${name?`<p class="note">أهلًا ${esc(name)} 👋</p>`:''}</div><div class="pic"><div class="say">أهلًا بكِ! لنتعلّم معًا خطوة بخطوة</div>${MZ('wave')}<div style="text-align:center"><a class="mystory" href="story.html">✒️ قصّتي</a></div></div></section>`;
   app.innerHTML=HEAD+`<div class="home">${HERO}</div>`+TABS(tab)+`<div class="home">${P[tab]}</div>`+FOOT;
   document.getElementById('nf').onsubmit=e=>{e.preventDefault();store.set('name',document.getElementById('nm').value.trim());home(tab);};
 }

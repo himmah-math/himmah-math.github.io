@@ -324,8 +324,9 @@ footer{color:var(--mute)}
 [hidden]{display:none!important}
 :root{--btnB:#0b62a8;--goldT:#7a540f}
 .tiles{animation:none}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:760px;margin-inline:auto}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:760px;margin-inline:auto}
 .tabs a{display:grid;place-items:center;text-align:center;min-height:50px;padding:6px 4px;border:3px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-weight:700;font-size:clamp(14px,3.8vw,18px);text-decoration:none;box-shadow:3px 3px 0 var(--sh)}
+@media(max-width:480px){.tabs{gap:5px}.tabs a{font-size:clamp(11.5px,3.3vw,15px);padding:6px 1px;border-width:2.5px;border-radius:14px}}
 .tabs a[aria-current]{background:#0b2340;color:#fff;box-shadow:none}
 .subt{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
 .subt button{font:700 16px "Readex Pro",sans-serif;min-height:46px;padding:4px 16px;border:3px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);cursor:pointer}
@@ -2622,7 +2623,7 @@ const vidBtn=(s,label)=>VID[s]?`<div class="vwrap"><p class="vt"><b>${label||'ش
 
 /* العدد ومعدوده: ٣-١٠ جمع، ١١ فأكثر مفرد منصوب */
 const CNT=(n,pl,ac,g)=>{const m=n%100;return AR(n)+' '+(m>2&&m<11?pl:m>10?ac:g)};
-const TABS=a=>`<nav class="band" style="padding-block:12px 4px" aria-label="أقسام المنصة"><div class="tabs">${[['home','المقاطع'],['tests','الاختبارات'],['fun','التحديات'],['teach','للمعلمة']].map(([k,t])=>`<a href="#${k}"${k===a?' aria-current="page"':''}>${t}</a>`).join('')}</div></nav>`;
+const TABS=a=>`<nav class="band" style="padding-block:12px 4px" aria-label="أقسام المنصة"><div class="tabs">${[['home','المقاطع'],['tests','الاختبارات'],['fun','التحديات'],['peak','الواحة'],['teach','للمعلمة']].map(([k,t])=>`<a href="#${k}"${k===a?' aria-current="page"':''}>${t}</a>`).join('')}</div></nav>`;
 /* تبويبات داخلية: تعرض قسمًا واحدًا وتتذكره */
 const SUBT=(key,labels)=>`<div class="subt" data-key="${key}" role="group">${labels.map((l,i)=>`<button type="button" data-i="${i}">${l}</button>`).join('')}</div>`;
 const bindSub=()=>{ const n=app.querySelector('.subt'); if(!n) return; const P=[...app.querySelectorAll('.subp')], B=[...n.children], k='tab_'+n.dataset.key;
@@ -2639,7 +2640,7 @@ function home(tab){ setTimeout(srchBind); tab=tab||'home';
    <a class="tile" href="#rev/r5" style="--c:var(--yel,#f2cf2a)"><div class="t">مراجعة نهائية – الخامس</div><div class="s">جميع مهارات الفصل – ${CNT(REV[1].qs.length,'أسئلة','سؤالًا','سؤال')}</div></a>
    <a class="tile" href="#nafs" style="--c:var(--pink)"><div class="t">تحدي نافس</div><div class="s">الصف السادس – ${CNT(NAFS.length,'محطات','محطة','محطة')}</div></a>
    <a class="tile" href="#cent" style="--c:var(--orng)"><div class="t">الاختبارات المركزية</div><div class="s">الصف السادس – ${CNT(CENT.length,'نماذج','نموذجًا','نموذج')}</div></a></div></section>`,
-  fun:`<section class="band"><a class="pkban" href="#peak"><img src="oasis.jpg" alt="واحة همّة ثلاثية الأبعاد" width="1080" height="564" loading="lazy"><span><b>🌴 واحة همّة</b><small>محطات ثلاثية الأبعاد تتحرك، حتى تصلي إلى الكأس</small><i>ابدئي الرحلة ←</i></span></a></section><section class="band"><h2>تحدّيات ممتعة</h2><div class="grid"><a class="tile" href="#mult" style="--c:var(--pink)"><div class="t">⏱️ تحدي جدول الضرب</div><div class="s">دقيقة واحدة.. نافسي رقمك القياسي</div></a><a class="tile" href="#journey" style="--c:var(--blue)"><div class="t">🏔️ رحلتي إلى القمة</div><div class="s">محطات وشارات.. وشهادة في القمة</div></a></div></section>`};
+  fun:`<section class="band"><h2>تحدّيات ممتعة</h2><div class="grid"><a class="tile" href="#mult" style="--c:var(--pink)"><div class="t">⏱️ تحدي جدول الضرب</div><div class="s">دقيقة واحدة.. نافسي رقمك القياسي</div></a><a class="tile" href="#journey" style="--c:var(--blue)"><div class="t">🏔️ رحلتي إلى القمة</div><div class="s">محطات وشارات.. وشهادة في القمة</div></a></div></section>`};
   const HERO=`<section class="band hero"><div><h1>تعلّمي.. تدرّبي.. تميّزي!</h1><p>مقاطع قصيرة لكل مهارة، وبعدها أسئلة تصحّح نفسها، وتحديات للبطلات.</p>
   <form id="nf" class="row"><input type="text" id="nm" placeholder="اكتبي اسمك" value="${esc(name)}" autocomplete="off"><button class="btn" type="submit">${name?'تحديث':'حفظ الاسم'}</button></form>
   ${name?`<p class="note">أهلًا ${esc(name)} 👋</p>`:''}</div><div class="pic"><div class="say">أهلًا بكِ! لنتعلّم معًا خطوة بخطوة</div>${MZ('wave')}<div style="text-align:center"><a class="mystory" href="story.html">✒️ قصّتي</a></div></div></section>`;
@@ -3110,7 +3111,7 @@ const env3=()=>[ nd(geo('gnd',()=>W3.lathe([[60,-.02],[30,-.02],[14,-.02],[6,-.0
 const stage3=k=>nd(null,null,{k:[ nd(gC(3.05,2.95,.34,.1),PC.n,{gl:.4}), nd(gC(2.8,2.8,.42,.05),PC.p,{p:[0,.3,0],gl:.4,t:draw2('band',2048,96,x=>{ for(let i=0;i<32;i++){ const c=32+i*64; x.fillStyle=['#fffaf0','#f7cf3a'][i%2]; x.beginPath(); if(i%2){ x.moveTo(c,18); x.lineTo(c+24,48); x.lineTo(c,78); x.lineTo(c-24,48); } else { x.moveTo(c-24,74); x.lineTo(c+24,74); x.lineTo(c,24); } x.fill(); } })}), nd(gC(2.95,2.95,.2,.09),PC.y,{p:[0,.7,0],gl:.5}), nd(gC(2.68,2.68,.06,.03),PC.w,{p:[0,.88,0]}), k ]});
 
 function peak(k,at){ k=GRADES[k]?k:store.get('jg','g4'); store.set('jg',k); if(PKS) PKS.stop(); const L=pkStations(k), n=L.length; let cur=Math.min(n-1,Math.max(0,at!=null&&at!==''&&!isNaN(+at)?+at:store.get('pk_'+k,0)));
-  app.innerHTML=HEAD+`<section class="pkr"><div class="pkh"><a class="btn alt" href="#home">→ الرئيسية</a><div class="pkg">${Object.keys(GRADES).map(x=>`<a class="${x===k?'on':''}" href="#peak-${x}">${GRADES[x].name.replace('الصف ','')}</a>`).join('')}</div></div>
+  app.innerHTML=HEAD+TABS('peak')+`<section class="pkr"><div class="pkh"><div class="pkg">${Object.keys(GRADES).map(x=>`<a class="${x===k?'on':''}" href="#peak-${x}">${GRADES[x].name.replace('الصف ','')}</a>`).join('')}</div></div>
    <div class="pkw"><div class="pkl2"><div class="pks" id="pks"><canvas id="pkv" aria-label="مجسّم متحرك للمحطة"></canvas><div class="pkt" id="pkt" aria-live="polite"></div>
    <button class="pka p" id="pkpv" aria-label="المحطة السابقة">→</button><button class="pka n" id="pknx" aria-label="المحطة التالية">←</button><div class="pkx">👆 اسحبي لتدوير المجسّم</div></div>
    <div class="pkn">${L.map((s,i)=>`<button type="button" class="${s.type==='ch'&&s.sk.length&&s.sk.every(pkDone)?'done':''}" data-go="${i}" aria-label="${s.t}">${s.ic}</button>`).join('')}</div></div>

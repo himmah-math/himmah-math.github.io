@@ -2765,14 +2765,14 @@ function stepBar(){
 function qBox(Q,i,n,showHint){
   return `<div class="bar"><i style="width:${i/n*100}%"></i></div><div class="box" style="margin-top:14px"><p class="note">سؤال ${AR(i+1)} من ${AR(n)}</p>${SAYB('q')}<div class="q">${Q.q}</div>
   ${showHint&&Q.h?`<div class="explain" style="margin:0 0 12px">💡 ${Q.h}</div>`:''}
-  <div class="opts">${Q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div><div class="qbuddy">${MZ()}<div class="fb" id="fb" role="status"></div></div><div class="row" id="nx" hidden></div></div>`;
+  <div class="opts">${Q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div>${PAD}<div class="qbuddy">${MZ()}<div class="fb" id="fb" role="status"></div></div><div class="row" id="nx" hidden></div></div>`;
 }
 function render(){
   const S=SK[st.s], G=GRADES[st.k]; let body='';
   if(st.phase==='pre'){ const Q=S.pre[st.i];
-    body=`<div class="box"><p class="note">سؤال ${AR(st.i+1)} من ${AR(S.pre.length)} • أجيبي دون مساعدة، ولا بأس إن لم تعرفي الإجابة</p>${SAYB('q')}<div class="q">${Q.q}</div><div class="opts">${Q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div></div>`; }
+    body=`<div class="box"><p class="note">سؤال ${AR(st.i+1)} من ${AR(S.pre.length)} • أجيبي دون مساعدة، ولا بأس إن لم تعرفي الإجابة</p>${SAYB('q')}<div class="q">${Q.q}</div><div class="opts">${Q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div>${PAD}</div>`; }
   else if(st.phase==='post'){ const Q=S.pre[st.i];
-    body=`<div class="box"><p class="note">🔁 قيسي تقدّمك • سؤال ${AR(st.i+1)} من ${AR(S.pre.length)}</p><p>هل تذكرين أسئلة البداية؟ أجيبي عنها الآن بعد ما تعلّمتِ 💪</p>${SAYB('q')}<div class="q">${Q.q}</div><div class="opts">${Q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div></div>`; }
+    body=`<div class="box"><p class="note">🔁 قيسي تقدّمك • سؤال ${AR(st.i+1)} من ${AR(S.pre.length)}</p><p>هل تذكرين أسئلة البداية؟ أجيبي عنها الآن بعد ما تعلّمتِ 💪</p>${SAYB('q')}<div class="q">${Q.q}</div><div class="opts">${Q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div>${PAD}</div>`; }
   else if(st.phase==='vid'){ body=(!VID[st.s]&&S.exp?`<div class="box"><h3 style="margin-top:0">📖 الشرح</h3>${S.exp}</div>`:vidBtn(st.s))+(S.tip?`<div class="explain"><b>الحيلة:</b> ${S.tip}</div>`:'')+ERRBOX(st.s)+(S.qs?`<div class="row"><button class="btn" id="go">${VID[st.s]?'شاهدته، ابدئي التدريب ←':'فهمت، ابدئي التدريب ←'}</button></div>`:`<p class="note" style="margin-top:14px">أسئلة التدريب لهذه المهارة قريبًا.</p>`); }
   else if(st.phase==='q') body=qBox(S.qs[st.i],st.i,S.qs.length,false);
   else if(st.phase==='lvl'){ const L=LV[st.lv];
@@ -2866,6 +2866,8 @@ function centPrint(id){ const T=SALL('cent').find(x=>x.id===id); if(!T){ nafsHom
 const stepBox=(s,open)=>{ if(!s) return ''; const [c,...L]=s, [t,p]=BK[c], ls=c.split('-').map(AR).join('-');
   return `<details class="stx"${open?' open':''}><summary>🪜 الحل خطوة بخطوة</summary><ol>${L.map((x,i)=>`<li><b>${AR(i+1)}</b><span>${x}</span></li>`).join('')}</ol></details>
   <p class="bkref">📖 <span>الدرس ${ls}: ${t}<br><small>كتاب الرياضيات، الجزء الأول، الدرس يبدأ من صفحة ${AR(p)}</small></span></p>`; };
+const PADB='<button type="button" class="btn alt padb" aria-expanded="false">✏️ ورقة المسوّدة</button>', PADW='<div class="padw" hidden><canvas aria-label="ورقة المسوّدة"></canvas><button type="button" class="btn alt padc">🧽 مسح الورقة</button></div>', PAD=`<div class="row" style="margin-top:12px">${PADB}</div>${PADW}`;
+document.addEventListener('click',e=>{ const b=e.target.closest('.padb'); if(b&&!b.onclick){ const box=b.closest('.box'); if(box){ padInit(box); b.onclick(); } } });
 function padInit(box){ const btn=box.querySelector('.padb'), w=box.querySelector('.padw'), cv=w.querySelector('canvas'); let g=null, on=false, last=null;
   const size=()=>{ const r=cv.getBoundingClientRect(), k=Math.min(2,devicePixelRatio||1); cv.width=r.width*k; cv.height=r.height*k; g=cv.getContext('2d'); g.scale(k,k); g.lineWidth=3; g.lineCap=g.lineJoin='round'; g.strokeStyle='#0b2340'; g.fillStyle='#0b2340'; };
   btn.onclick=()=>{ w.hidden=!w.hidden; btn.setAttribute('aria-expanded',!w.hidden); btn.textContent=w.hidden?'✏️ ورقة المسوّدة':'✖️ إخفاء المسوّدة'; if(!w.hidden&&!g) size(); };
@@ -2901,8 +2903,8 @@ function nafsRender(){
   app.innerHTML=HEAD+`<section class="band"><a href="#${NK}" class="btn alt">→ المحطات</a><h1 style="margin-top:14px">${T.t}</h1>
   <div class="bar"><i style="width:${nst.i/n*100}%"></i></div><div class="box" style="margin-top:14px"><p class="note">${nst.retry?`🎯 جولة الإتقان • بقي ${CNT(n-nst.i,'أسئلة','سؤالًا','سؤال')}`:`سؤال ${AR(nst.i+1)} من ${AR(n)}`}</p>${SAYB('q')}<div class="q">${q}</div>
   <div class="opts nopts">${o.map((x,j)=>`<button class="opt" data-j="${j}"><span class="let">${LET[j]}</span><span>${x}</span></button>`).join('')}</div>
-  ${CN?`<div class="row" style="margin-top:12px"><button class="btn" id="ck" disabled>تحقّقي من إجابتك</button><button class="btn alt padb" aria-expanded="false">✏️ ورقة المسوّدة</button></div><div class="padw" hidden><canvas aria-label="ورقة المسوّدة"></canvas><button class="btn alt padc">🧽 مسح الورقة</button></div>`:''}<div class="qbuddy">${MZ()}<div class="fb" id="fb" role="status"></div></div><div id="stp"></div><div class="row" id="nx" hidden></div></div></section>`+FOOT;
-  if(CN) padInit(app.querySelector('.box')); const ck=document.getElementById('ck'), sb=document.getElementById('stp');
+  ${CN?`<div class="row" style="margin-top:12px"><button class="btn" id="ck" disabled>تحقّقي من إجابتك</button>${PADB}</div>${PADW}`:PAD}<div class="qbuddy">${MZ()}<div class="fb" id="fb" role="status"></div></div><div id="stp"></div><div class="row" id="nx" hidden></div></div></section>`+FOOT;
+  const ck=document.getElementById('ck'), sb=document.getElementById('stp');
   const fb=document.getElementById('fb'), nx=document.getElementById('nx'), mz=document.querySelector('.qbuddy .mz'); if(SAYOK) speechSynthesis.cancel(); watchFb();
   clearTimeout(THINK); thinkTimer();
   const next=()=>{ nx.hidden=false; nx.innerHTML=`<button class="btn" id="nb">${nst.i+1<n?'السؤال التالي ←':'النتيجة ←'}</button>`; document.getElementById('nb').onclick=()=>{nst.i++;nst.tries=0;nafsRender();window.scrollTo(0,0);}; };

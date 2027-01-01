@@ -511,6 +511,7 @@ h1{font-size:clamp(27px,5.6vw,44px)}h2{font-size:clamp(22px,4vw,31px)}
 @media(max-width:760px){.near small{display:none}.near{padding:8px 14px;gap:10px}.near{bottom:168px;width:calc(100% - 24px)}.near>span{font-size:32px}.near b{font-size:17px}.joy{width:112px;height:112px}.cls>div{flex-wrap:wrap}.cban{padding:12px 14px;gap:10px}.cban>span{font-size:36px}.cban div{font-size:18px}.ctop>b{font-size:15px}.ctop{gap:5px}.ctop .btn{padding:2px 10px}.cst2{padding:2px 9px;font-size:16px}}
 @media(max-height:500px){.near{padding:6px 12px}.joy{width:104px;height:104px}}
 .near .sts{display:block;line-height:1.2}
+.cban.t2b{background:#fffdf8;color:#1b1a1f}.cban.t2b small{color:#4a463f}
 </style>
 
 <div id="app"></div>
@@ -2811,7 +2812,7 @@ const CONT=()=>{ const l=store.get('last',null); if(!l||!LES[l.k]||!SK[l.s]||!se
 function home(tab){ setTimeout(srchBind); tab=tab||'home';
   const name=store.get('name','');
   const GT=(pre,cnt)=>Object.entries(GRADES).map(([k,g])=>{const n=g.ch.reduce((a,c)=>a+c[1].length,0);return `<a class="tile" href="#${pre}${k}" style="--c:${g.c}"><div class="n">${g.n}</div><div class="t">${g.name}</div><div class="s">${cnt(n)}</div></a>`;}).join('');
-  const P={home:`<section class="band" style="padding-top:12px">${CONT()}<h2 style="margin-top:0">اختاري صفك</h2><div class="grid gr3">${GT('clips/',n=>CNT(n,'مقاطع','مقطعًا','مقطع'))}</div><div style="margin-top:18px">${CBAN()}</div></section><section class="band srch"><label for="sq">🔎 ابحثي عن درس</label><input type="search" id="sq" placeholder="مثال: الكسور" autocomplete="off"><div id="sr" role="status"></div></section>
+  const P={home:`<section class="band" style="padding-top:12px">${CONT()}<h2 style="margin-top:0">اختاري صفك</h2><div class="grid gr3">${GT('clips/',n=>CNT(n,'مقاطع','مقطعًا','مقطع'))}</div><div style="margin-top:18px"><a class="cban t2b" href="t2/"><span aria-hidden="true">📚</span><div>دروس الفصل الدراسي الثاني<small>من الصف الأول إلى السادس: شرح، وتدريب، وألعاب، وأوراق عمل</small></div><b>ادخلي ←</b></a>${CBAN()}</div></section><section class="band srch"><label for="sq">🔎 ابحثي عن درس</label><input type="search" id="sq" placeholder="مثال: الكسور" autocomplete="off"><div id="sr" role="status"></div></section>
     <section class="band"><div class="stats">${(()=>{const sk=new Set();Object.values(GRADES).forEach(g=>g.ch.forEach(c=>c[1].forEach(s=>{if(SK[s]&&SK[s].qs)sk.add(s)})));let q=0;sk.forEach(s=>{const S=SK[s];q+=(S.pre||[]).length+S.qs.length+(S.rem||[]).length+(S.enr||[]).length});[NAFS,CENT,REV].forEach(L=>L.forEach(x=>q+=x.qs.length));const v=Object.keys(VID).length;const st=[[sk.size,'🧩 مهارة'],[v,'🎬 مقطعًا'],[Math.floor(q/100)*100,'✏️ سؤال وأكثر']];return st.map(([n,l,p])=>`<div class="st"><b>${AR(n)}${p||''}</b><span>${l}</span></div>`).join('')})()}</div><p class="disc">📚 المنصة للتدريب والمراجعة، ولا تغني عن الكتاب المدرسي.<br>💾 يُحفظ تقدّمك على هذا الجهاز فقط، فاستعملي الجهاز نفسه في كل مرة.</p><p id="vc" class="vcnt"${VISITS?'':' hidden'}>${VISITS}</p></section>
   <section class="band">${RATE}</section>`,
   tests:`<section class="band"><h2>استعدّي للاختبارات</h2><div class="grid">

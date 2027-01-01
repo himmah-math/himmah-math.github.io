@@ -2908,7 +2908,7 @@ const SGH=(c,h,t,s='')=>`<header class="sgh" style="--c:${c}">${MSY(14)}<div><a 
 function sgrade(n,ex){ const [nm,c]=NHG[n-1], k='g'+n, L=LES[k]; let b='';
   if(ex){ b=nhc('#cent','#ffab69','ex','الاختبارات المركزية',CNT(CENT.length,'نماذج','نموذجًا','نموذج'))+nhc('#nafs','#f49cc0','ex','تحدي نافس',CNT(NAFS.length,'محطات','محطة','محطة'))+nhc('#clips/g6/cen','#f2cf2a','s1','أفكار المركزي',CNT(CEN.length,'مقاطع','مقطعًا','مقطع')); }
   else { const all=L?L.filter(x=>(x.T||1)===1).flatMap(x=>x.L).filter(l=>l[2]):[], dn=all.filter(l=>stars(lesR(l[2]))).length;
-    b=(L?nhc('#clips/'+k,c,'s1','الفصل الدراسي الأول',dn?`تدرّبتِ على ${AR(dn)} من ${AR(all.length)}`:'مقاطع وتدريبات',{big:1,r:['pv','add','mul','dat'],p:all.length?dn/all.length*100:0}):nhc([1,2].includes(n)?'t2/#h'+n:'',c,'s1','الفصل الدراسي الأول',[1,2].includes(n)?'شرح وتدريبات وألعاب':'قريبًا',{big:1,r:{1:['prb','pv','pat','add'],2:['pv','add','sub','dat'],3:['pv','add','sub','mul']}[n]}))
+    b=(L?nhc('#clips/'+k,c,'s1','الفصل الدراسي الأول',dn?`تدرّبتِ على ${AR(dn)} من ${AR(all.length)}`:'مقاطع وتدريبات',{big:1,r:['pv','add','mul','dat'],p:all.length?dn/all.length*100:0}):nhc([1,2,3].includes(n)?'t2/#h'+n:'',c,'s1','الفصل الدراسي الأول',[1,2,3].includes(n)?'شرح وتدريبات وألعاب':'قريبًا',{big:1,r:{1:['prb','pv','pat','add'],2:['pv','add','sub','dat'],3:['pv','add','sub','mul']}[n]}))
     +nhc('t2/#g'+n,c,'s2','الفصل الدراسي الثاني','شرح وتدريبات وألعاب',{big:1,r:{1:['sub','pv','pat','geo'],2:['clk','frc','geo','cap'],3:['div','met','geo','frc'],4:['div','geo','met','dec'],5:['dat','gcl','cap','vol'],6:['frc','rat','pct','geo']}[n]})
     +(l=>nhc('#lvl/'+n,'#ffe27a','lv','اختبار تحديد المستوى',l?`نتيجتك ${AR(l.s)} من ${AR(l.n)}`:`${AR(12)} سؤالًا، ونعرف من أين تبدئين`))(store.get('lvl_'+n,null))+({4:nhc('#rev/r4','#fffdf8','ex','مراجعة الاختبار','أسئلة الفصل الأول'),5:nhc('#rev/r5','#fffdf8','ex','مراجعة الاختبار','أسئلة الفصل الأول'),6:nhc('#s/6/ex','#fffdf8','ex','الاختبارات','المركزية ونافس')}[n]||'')+nhc('#fun','#fffdf8','gm','الألعاب','مدينة همّة والتحديات'); }
   app.innerHTML=`<main class="sg">${SGH(c,ex?'#s/6':'#home',(ex?'اختبارات ':'')+'الصف '+nm)}<div class="sgg${ex?' ex':''}">${b}</div></main>`; }
@@ -3927,6 +3927,6 @@ const gcSeen=new Set(); document.addEventListener('play',e=>{ const m=(e.target.
 if(location.hostname==='himmah-math.github.io'){ window.goatcounter={no_onload:true}; const s=document.createElement('script'); s.async=true; s.src='https://gc.zgo.at/count.js'; s.dataset.goatcounter='https://himmah-math.goatcounter.com/count'; s.onload=()=>{ GCQ.splice(0).forEach(v=>window.goatcounter.count(v)); }; document.head.append(s); }
 }
 
-</script><script id="pre2">{let d=0;const f=()=>{if(d||!/^#s\//.test(location.hash))return;d=1;const l=document.createElement('link');l.rel='preload';l.as='script';l.href='t2/app.08cedce2.js';document.head.append(l)},g=()=>/^#s\//.test(location.hash)&&setTimeout(f,150);addEventListener('hashchange',g);addEventListener('load',g)}</script>
+</script><script id="pre2">{let d=0;const f=()=>{if(d||!/^#s\//.test(location.hash))return;d=1;const l=document.createElement('link');l.rel='preload';l.as='script';l.href='t2/app.58a67534.js';document.head.append(l)},g=()=>/^#s\//.test(location.hash)&&setTimeout(f,150);addEventListener('hashchange',g);addEventListener('load',g)}</script>
 
 </html>
